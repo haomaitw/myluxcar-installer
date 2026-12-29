@@ -142,7 +142,7 @@ function Send-Files {
                 if ((Get-Sha $b) -ne $f.sha256) { continue }
                 [IO.File]::WriteAllBytes($part, $b)
                 $ok = Send-File $part "$S/$($f.dest)"
-            } catch { $ok = $false } finally { Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue }
+            } catch { $ok = $false } finally { [IO.File]::Delete($part) }
             if ($ok) { break }
             if (-not (Test-Link)) { Stop-Install '傳輸線中斷。車機沒有任何變更；重新接妥後再執行一次，已傳送的檔案不會重傳。' }
         }
@@ -212,5 +212,5 @@ try {
     $m = $_.Exception.Message
     if ($m.StartsWith('MLC:')) { Write-Host "`n✕ $($m.Substring(4))" -ForegroundColor Yellow } else { Write-Host "`n✕ 發生未預期的錯誤：$m" -ForegroundColor Yellow }
     $exit = 1
-} finally { Remove-Item -LiteralPath $T -Recurse -Force -ErrorAction SilentlyContinue }
+} finally { try { [IO.Directory]::Delete($T, $true) } catch { } }   # 用 .NET 刪除：Remove-Item 遇到短檔名路徑（~1）會失敗
 exit $exit

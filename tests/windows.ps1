@@ -38,7 +38,7 @@ $i = $old.IndexOf("`n") + 60; $c = if ($old[$i] -eq 'A') { 'B' } else { 'A' }
 Expect '簽章不符即停止' (Run 'install') 1 '未通過簽章驗證'
 if (Test-Path "$car\pushed") { $script:bad++; Write-Host 'NG  簽章不符時不得傳送檔案' }
 [IO.File]::WriteAllText($key, $old)
-if (@(Get-ChildItem $env:TEMP -Filter 'mlc-????????????????????????????????').Count) { $script:bad++; Write-Host 'NG  電腦上留有暫存檔' }
+if (@(Get-ChildItem $env:TEMP -Filter 'mlc-????????????????????????????????').Count) { $script:bad++; Write-Host 'NG  電腦上留有暫存檔'; Get-ChildItem $env:TEMP -Filter 'mlc-*' -Recurse | ForEach-Object FullName | Select-Object -First 10 }
 $dex = @(Get-ChildItem "$work\fixture\files" | Sort-Object Length)[-1].FullName; [IO.File]::WriteAllText($dex, 'changed'); Reset-Car
 Expect '檔案遭更動即停止' (Run 'install') 1 '無法完整下載'
 if ($script:bad) { exit 1 }; Write-Host '全部通過'
