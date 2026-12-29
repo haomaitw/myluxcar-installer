@@ -88,8 +88,8 @@ JS
     TOTAL=$(wc -l < "$T/files" | tr -d ' '); KB=$(awk '{s+=$2} END{printf "%d", s/1024}' "$T/files")
     [ "$TOTAL" -gt 0 ] || die "安裝清單沒有內容，已停止。"
     local cur; cur=$(car "su 0 cat $D/version" | tr -cd '0-9.')
-    if [ -n "$cur" ] && newer "$cur" "$VER"; then die "車機目前為 $cur，比公開版本 $VER 新，不需要安裝。"; fi
-    echo "[2/4] 取得安裝清單……完成（版本 $VER，$TOTAL 個檔案，約 $((KB / 1024)) MB）"
+    if [ -n "$cur" ] && newer "$cur" "$VER"; then die "車機目前為 ${cur}，比公開版本 $VER 新，不需要安裝。"; fi
+    echo "[2/4] 取得安裝清單……完成（版本 ${VER}，$TOTAL 個檔案，約 $((KB / 1024)) MB）"
 }
 
 send_files() {
@@ -139,7 +139,7 @@ watch_car() {
             run) [ "$MSG" = "$last" ] || { echo "      車機：$MSG"; last="$MSG"; }; [ "$i" -le 400 ] || { echo "安裝時間超過預期。"; save_log; return 1; } ;;
             ok) printf '\n[4/4] 安裝完成，可以拔除傳輸線。車機畫面將於數秒內載入。\n'; return 0 ;;
             reverted) printf '\n✕ 安裝未完成，車機已自動恢復原狀。\n原因：%s\n' "$MSG"; save_log; return 1 ;;
-            fail) die "未安裝：$MSG。車機沒有任何變更。" ;;
+            fail) die "未安裝：${MSG}。車機沒有任何變更。" ;;
             *) [ "$i" -le 10 ] || { echo "車機的安裝程序未啟動。"; save_log; return 1; } ;;
         esac
     done
