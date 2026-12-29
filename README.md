@@ -68,6 +68,7 @@
 | 車機尚未允許這台電腦連線 | 於車機畫面按「允許」後重新執行 |
 | 請將車輛停妥並排入 P 檔 | 安裝僅能於 P 檔進行 |
 | 車機比公開版本新 | 車機已是較新版本，不需安裝 |
+| 無法取得安裝清單，或檔案無法完整下載 | 確認電腦網路；使用公司網路或 VPN 時，請改用一般家用網路或手機熱點後重新執行 |
 | 安裝清單未通過簽章驗證 | 請勿繼續，重新下載本程式後再試 |
 | 安裝未完成，車機已自動恢復原狀 | 桌面會產生安裝紀錄（不含車牌、車身號碼、位置與密碼），可於 [Issues](../../issues) 描述狀況；請勿公開張貼個人資料 |
 
@@ -80,6 +81,7 @@
 - 清單以 ECDSA P-256 簽署；清單或任一檔案遭更動，程式即停止。
 - 本倉庫公開安裝程式原始碼（MIT 授權），可自行檢視其執行內容。
 - 個人化介面本身**不屬於開放原始碼**；車輛模型以加密形式提供，須由車機取得授權後方能使用。本倉庫不含安裝包、金鑰或車輛模型。
+- 所有公開專案、參與方式與投稿規範：[myluxcar-community](https://github.com/haomaitw/myluxcar-community)。
 - 介面元件、歌詞元件與開發規格另行公開：[myluxcar-ui](https://github.com/haomaitw/myluxcar-ui)、[myluxcar-lrc](https://github.com/haomaitw/myluxcar-lrc)、[myluxcar-sdk](https://github.com/haomaitw/myluxcar-sdk)。
 
 ## 注意事項

@@ -41,4 +41,4 @@ if (Test-Path "$car\pushed") { $script:bad++; Write-Host 'NG  簽章不符時不
 if (@(Get-ChildItem $env:TEMP | Where-Object { $_.Name -match '^mlc-[0-9a-f]{32}$' }).Count) { $script:bad++; Write-Host 'NG  電腦上留有暫存檔' }
 $dex = @(Get-ChildItem "$work\fixture\files" | Sort-Object Length)[-1].FullName; [IO.File]::WriteAllText($dex, 'changed'); Reset-Car
 Expect '檔案遭更動即停止' (Run 'install') 1 '無法完整下載'
-if ($script:bad) { exit 1 }; Write-Host '全部通過'
+if ($script:bad) { exit 1 }; Write-Host '全部通過'; exit 0
