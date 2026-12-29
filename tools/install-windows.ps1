@@ -101,7 +101,7 @@ function Test-Car {
 function Get-Manifest {
     Write-Host '[2/4] 取得安裝清單……'
     try { $m = Get-Bytes "$Base/stable/install.json"; $sig = Get-Bytes "$Base/stable/install.sig" }
-    catch { Stop-Install '無法連上下載伺服器，請確認網路後再試。車機沒有任何變更。' }
+    catch { Stop-Install "無法連上下載伺服器，請確認網路後再試。車機沒有任何變更。`n  詳細：$($_.Exception.GetBaseException().Message)" }
     if (-not (Test-Signature $m $sig)) { Stop-Install '安裝清單未通過簽章驗證，已停止。車機沒有任何變更。' }
     $j = [Text.Encoding]::UTF8.GetString($m) | ConvertFrom-Json   # 簽章通過後才解析；路徑與網址另外再檢查一次
     $script:Files = @($j.files); $script:Ver = [string]$j.version

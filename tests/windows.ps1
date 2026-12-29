@@ -7,6 +7,7 @@ $bin = Join-Path $work 'bin'; $car = Join-Path $work 'car'
 Add-Type -TypeDefinition ([IO.File]::ReadAllText("$PSScriptRoot\FakeAdb.cs")) -OutputAssembly "$bin\adb.exe" -OutputType ConsoleApplication -ReferencedAssemblies System.Core
 $env:PATH = "$bin;$env:PATH"; $env:FAKE_CAR = $car
 $script:bad = 0
+& curl.exe -sS -o NUL -w "%{http_code} %{size_download}`n" https://ota.howard.taipei/n7-ivi/stable/install.json
 function Run([string]$mode) {
     $o = & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\install-windows.ps1" $mode 2>&1 | Out-String
     return @($o, $LASTEXITCODE)
@@ -21,6 +22,7 @@ $env:FAKE_GEAR = '8'; Expect '非 P 檔不安裝' (Run 'install') 1 'P 檔'; $en
 $env:FAKE_VER = '99.0.0'; Expect '車機版本較新不覆蓋' (Run 'install') 1 '不需要安裝'; $env:FAKE_VER = $null
 Expect '未安裝時不還原' (Run 'restore') 1 '不需要還原'
 Reset-Car; Expect '完整安裝' (Run 'install') 0 '安裝完成'
+if (-not (Test-Path "$car\pushed")) { exit 1 }
 $n = @(Get-Content "$car\pushed").Count; Write-Host "    傳送 $n 個檔案"
 Remove-Item "$car\started", "$car\pushed"; Remove-Item "$car\data\local\tmp\n7stage\files\n7d.sh"
 Expect '中斷後續傳' (Run 'install') 0 '安裝完成'
