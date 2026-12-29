@@ -14,4 +14,5 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash -n tools/install-mac.sh
+      - name: 安裝流程（模擬車機）
+        run: bash tests/mac.sh
