@@ -1,64 +1,109 @@
-# MyLuxCar 個人化介面 安裝程式
+<p align="center"><img src="docs/images/banner.png" alt="MyLuxCar 電腦安裝程式" width="100%"></p>
 
-以電腦將 MyLuxCar 個人化介面安裝至車機。本程式自雲端取得正式版檔案，驗證簽章後直接傳入車機，由車機自行完成安裝；不需另外下載或保存安裝包。
+<p align="center">
+<a href="https://github.com/haomaitw/myluxcar-installer/archive/refs/heads/main.zip"><b>下載安裝程式</b></a>　・　
+<a href="#安裝步驟"><b>安裝步驟</b></a>　・　
+<a href="#更新"><b>更新</b></a>　・　
+<a href="#還原原廠介面"><b>還原原廠</b></a>　・　
+<a href="#常見狀況"><b>常見狀況</b></a>　・　
+<a href="https://github.com/haomaitw/myluxcar-community"><b>社群</b></a>
+</p>
 
-![安裝流程](docs/images/flow.png)
+以電腦將 MyLuxCar 個人化介面安裝至車機。程式會自動取得正式版檔案、驗證簽章後直接傳入車機，不需另外下載或保存安裝包。
+
+<img src="docs/images/flow.png" alt="準備、接線、下載、檢查連線、安裝、完成" width="100%">
+
+> **目前狀態**：安裝程式已於 Windows 與 macOS 以模擬車機完成測試，仍在蒐集實車安裝結果。安裝前請先閱讀[注意事項](#注意事項)，完成後歡迎以[測試表單](https://github.com/haomaitw/myluxcar-community/issues/new/choose)回報。
 
 ## 適用範圍
 
 | 項目 | 需求 |
 |---|---|
-| 車機 | 型號 HA200 |
+| 車機 | 型號 HA200，且**已開啟電腦連線（ADB）** |
 | 電腦 | Windows 10／11，或 macOS 12 以上（Apple 晶片與 Intel 皆可） |
-| 傳輸線 | USB **A to A**（兩端皆為 USB-A）且具資料傳輸功能。電腦僅有 USB-C 時，請另備 USB-C 轉 USB-A 轉接頭 |
-| 網路 | 電腦須可連上網路，下載量約 60 MB |
-| 車輛 | 停妥、排入 P 檔並保持上電 |
-
-本教學由「準備 A to A 傳輸線」開始，並以**車機已開啟電腦連線（ADB）**為前提。
+| 傳輸線 | USB **A to A**，具資料傳輸功能；電腦僅有 USB-C 時，另備 USB-C 轉 USB-A 轉接頭 |
+| 網路 | 電腦可連上網路，下載量約 60 MB |
 
 ## 安裝步驟
 
-### 1. 接上 A to A 傳輸線
+### 1. 準備
 
-一端接電腦，另一端接車機具資料傳輸功能的 USB 連接埠。車機畫面若詢問是否允許連線，請按「允許」。
+<img src="docs/images/step-1-prepare.png" alt="A to A 傳輸線、電腦、車輛停妥於 P 檔、網路" width="100%">
 
-![接線方式](docs/images/cable.png)
+安裝期間請保持上電與 P 檔，不要換檔或下電。
 
-### 2. 下載安裝程式
+### 2. 接上 A to A 傳輸線
 
-於本頁上方按 **Code → Download ZIP**，下載後**完整解壓縮**至桌面或任一資料夾。請勿直接在壓縮檔視窗內開啟。
+一端接電腦，另一端接車機具資料傳輸功能的 USB 連接埠。
 
-> 您可能已經用 `adb devices` 確認連線成功。接下來不需要再輸入任何指令，直接執行下列檔案即可。
+<img src="docs/images/step-2-cable.png" alt="電腦以 USB A to A 傳輸線連接車機" width="100%">
 
-### 3. 檢查連線（不會變更車機）
+車機詢問是否允許連線時，請按「允許」。
+
+<img src="docs/images/step-2-allow.png" alt="於車機畫面按允許" width="100%">
+
+### 3. 下載並解壓縮
+
+按本頁上方的「下載安裝程式」，或依下圖操作，再將檔案**完整解壓縮**。請勿直接在壓縮檔視窗內開啟。
+
+<img src="docs/images/step-3-download.png" alt="按 Code，再按 Download ZIP" width="100%">
+
+### 4. 檢查連線
+
+此步驟不會變更車機。
 
 | Windows | macOS |
 |---|---|
 | 連按兩下 `Windows-檢查連線.bat` | 開啟 `Mac-檢查連線.command` |
 
-顯示「連線與車機檢查皆通過，可以安裝」即可進行下一步。電腦尚未安裝 ADB 時，程式會自 Google 官方網站取得。
+<img src="docs/images/step-4-check.png" alt="顯示連線與車機檢查皆通過" width="100%">
 
-### 4. 安裝
+電腦尚未安裝 ADB 時，程式會自 Google 官方網站取得，不需自行輸入指令。
+
+<details>
+<summary><b>首次開啟遭系統阻擋時</b></summary>
+
+- **Windows**：出現「Windows 已保護您的電腦」時，按「其他資訊」→「仍要執行」。
+- **macOS**：至「系統設定 → 隱私權與安全性」，於頁面下方按「仍要打開」；或開啟「終端機」，輸入 `bash `（含空格），將 `tools/install-mac.sh` 拖入視窗後，再輸入一個空格與 `check`，按 Enter 執行檢查。安裝時省略 `check` 即可。
+
+</details>
+
+### 5. 安裝
 
 | Windows | macOS |
 |---|---|
 | 連按兩下 `Windows-安裝.bat` | 開啟 `Mac-安裝.command` |
 
-![安裝畫面](docs/images/run.png)
+<img src="docs/images/step-5-install.png" alt="安裝進度，完成後顯示可以拔除傳輸線" width="100%">
 
-- 顯示 **[4/4] 車機安裝中** 之後即可拔除傳輸線，車機會自行完成安裝。
-- 傳送途中若傳輸線鬆脫，重新接妥後再執行一次即可；已傳送的檔案不會重傳，車機也不會有任何變更。
+- 顯示 **[4/4] 車機安裝中** 之後即可拔除傳輸線，車機會自行完成。
+- 傳送途中若傳輸線鬆脫，重新接妥後再執行一次；已傳送的檔案不會重傳。
 - 安裝若未成功，車機會自動恢復安裝前的狀態。
-- 首次安裝完成後，車機會顯示初始設定；後續版本可直接於車機的個人化設定更新，不需再接電腦。
 
-### 首次開啟遭系統阻擋時
+### 6. 完成
 
-- **Windows**：出現「Windows 已保護您的電腦」時，按「其他資訊」→「仍要執行」。
-- **macOS**：出現無法打開的提示時，請至「系統設定 → 隱私權與安全性」，於頁面下方按「仍要打開」；或開啟「終端機」，輸入 `bash ` （含空格）後將 `tools/install-mac.sh` 拖入視窗並按 Enter。
+<img src="docs/images/step-6-done.png" alt="安裝完成後的車機首頁與儀表" width="100%">
+
+手機 App：[iPhone](https://apps.apple.com/tw/app/myluxcar/id6838695106)、[Android](https://myluxcar.howard.taipei)。詳細操作見[使用說明書](https://myluxcar.howard.taipei/manual)。
+
+## 更新
+
+後續版本不需再接電腦。
+
+| 項目 | 說明 |
+|---|---|
+| 手動檢查 | 個人化設定 › 系統 › 軟體更新 |
+| 安裝時機 | P 檔手動安裝，或同意後於下電時自動安裝 |
+| 設定與個人內容 | 更新後保留 |
+| 更新後異常 | 自動退回上一版 |
 
 ## 還原原廠介面
 
-接上傳輸線後，執行 `Windows-還原原廠.bat` 或 `Mac-還原原廠.command`，依提示輸入 `YES`。完成後請重新啟動車機。還原會移除本介面與其設定，車輛原廠軟體不受影響。建議回原廠保養或更新原廠系統前先行還原。
+接上傳輸線後，執行 `Windows-還原原廠.bat` 或 `Mac-還原原廠.command`，依提示輸入 `YES`。
+
+<img src="docs/images/restore.png" alt="還原原廠介面的畫面" width="100%">
+
+完成後請重新啟動車機。還原會移除本介面與其設定，原廠軟體不受影響。建議回原廠保養或更新原廠系統前先行還原。
 
 ## 常見狀況
 
@@ -72,17 +117,20 @@
 | 安裝清單未通過簽章驗證 | 請勿繼續，重新下載本程式後再試 |
 | 安裝未完成，車機已自動恢復原狀 | 桌面會產生安裝紀錄（不含車牌、車身號碼、位置與密碼），可於 [Issues](../../issues) 描述狀況；請勿公開張貼個人資料 |
 
+更多說明見[常見問題](https://github.com/haomaitw/myluxcar-community/blob/main/docs/常見問題.md)。
+
 ## 運作方式與開放範圍
 
 ```
-取得安裝清單 → 以 tools/release-key.pem 驗證簽章 → 逐檔下載並核對 SHA-256 → 傳入車機後立即刪除暫存 → 車機自行安裝
+取得安裝清單 → 驗證簽章 → 逐檔下載並核對 SHA-256 → 傳入車機後立即刪除暫存 → 車機自行安裝
 ```
 
-- 清單以 ECDSA P-256 簽署；清單或任一檔案遭更動，程式即停止。
-- 本倉庫公開安裝程式原始碼（MIT 授權），可自行檢視其執行內容。
-- 個人化介面本身**不屬於開放原始碼**；車輛模型以加密形式提供，須由車機取得授權後方能使用。本倉庫不含安裝包、金鑰或車輛模型。
-- 所有公開專案、參與方式與投稿規範：[myluxcar-community](https://github.com/haomaitw/myluxcar-community)。
-- 介面元件、歌詞元件與開發規格另行公開：[myluxcar-ui](https://github.com/haomaitw/myluxcar-ui)、[myluxcar-lrc](https://github.com/haomaitw/myluxcar-lrc)、[myluxcar-sdk](https://github.com/haomaitw/myluxcar-sdk)。
+- 清單以 ECDSA P-256 簽署，公開金鑰為 `tools/release-key.pem`；清單或任一檔案遭更動，程式即停止。
+- 安裝程式採 MIT 授權，可自行檢視其執行內容。
+- 個人化介面本身**不屬於開放原始碼**；車輛模型以加密形式提供。本倉庫不含安裝包、金鑰或車輛模型。
+- 圖片、MyLuxCar 名稱與標誌不在授權範圍。
+
+參與方式見 [CONTRIBUTING](CONTRIBUTING.md)，安全問題見 [SECURITY](SECURITY.md)。
 
 ## 注意事項
 

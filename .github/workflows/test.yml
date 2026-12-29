@@ -12,7 +12,7 @@ jobs:
         shell: powershell
         run: ./tests/windows.ps1
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
       - name: 安裝流程（模擬車機）
